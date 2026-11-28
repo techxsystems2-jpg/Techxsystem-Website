@@ -3,7 +3,7 @@ import path from "node:path";
 import type { UploadTarget } from "@/lib/trial";
 import { decrypt, seal } from "./crypto";
 import { dropboxAccess, dropboxCreateFolder, dropboxUploadLink, dropboxWriteText } from "./dropbox";
-import { gdriveAccess, gdriveCreateFolder, gdriveFolderAlive, gdriveFolderIn, gdriveUploadSession, gdriveWriteText } from "./gdrive";
+import { gdriveAccess, gdriveCreateFolder, gdriveFolderAlive, gdriveFolderIn, gdriveShareAnyone, gdriveUploadSession, gdriveWriteText } from "./gdrive";
 import { cleanName, getSettings, saveSettings, type Destination } from "./upload-settings";
 
 /* One interface over the three places files can land (Dropbox, Google Drive, this computer in development), so the
@@ -20,6 +20,8 @@ export type Store = {
   folder(name: string, sub?: string): Promise<string>;
   writeText(ref: string, name: string, text: string): Promise<void>;
   target(ref: string, file: { name: string; size: number; type: string }, origin: string): Promise<UploadTarget>;
+  /** Google Drive only: anyone with the folder's link can view it. */
+  share?(ref: string): Promise<void>;
 };
 
 /** The store for a destination; by default the one the admin chose. Throws NotReady when uploads aren't set up. */
@@ -66,6 +68,7 @@ export async function openStore(force?: Destination): Promise<Store> {
       async target(ref, f, origin) {
         return { name: f.name, method: "PUT", headers: {}, url: await gdriveUploadSession(access, f, ref, origin) };
       },
+      share: (ref) => gdriveShareAnyone(access, ref),
     };
   }
 

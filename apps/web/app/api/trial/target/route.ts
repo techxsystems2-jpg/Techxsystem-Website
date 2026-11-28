@@ -9,8 +9,8 @@ export async function POST(req: NextRequest) {
   const l = await rateLimit("trial-target", clientIp(req), 300, 3600);
   if (!l.ok) return tooMany(l, "retries");
   try {
-    const body = await readJson(req, 8 * 1024);
-    return Response.json(await retarget(str(body.ticket, 6000), str(body.name, 240), req.nextUrl.origin));
+    const body = await readJson(req, 64 * 1024); // the ticket carries the form (owner, 2026-11-28)
+    return Response.json(await retarget(str(body.ticket, 48_000), str(body.name, 240), req.nextUrl.origin));
   } catch (e) {
     if (e instanceof TrialError) return fail(e.message, 410, "expired");
     return handle(e, "trial/target");

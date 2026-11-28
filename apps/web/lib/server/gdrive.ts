@@ -66,6 +66,14 @@ export async function gdriveFolderAlive(access: string, id: string) {
   }
 }
 
+/** "Anyone with the link can view" on a folder the site made (owner, 2026-11-28: the studio email's folder link must
+    open for whoever reads it). Files put in the folder later inherit it. Not listed in search (allowFileDiscovery). */
+export async function gdriveShareAnyone(access: string, id: string) {
+  await api(access, `https://www.googleapis.com/drive/v3/files/${id}/permissions?fields=id`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: "reader", type: "anyone", allowFileDiscovery: false }),
+  });
+}
+
 /** Resumable session URL the browser PUTs one file to. */
 export async function gdriveUploadSession(access: string, file: { name: string; type: string; size: number }, parent: string, origin: string) {
   const res = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id", {

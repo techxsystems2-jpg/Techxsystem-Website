@@ -140,8 +140,8 @@ export function TrialForm() {
     return { done, bad, cancelled: ctl.signal.aborted };
   };
 
-  const report = (done: string[], bad: string[]) =>
-    postJson<{ received: number; total: number }>("/api/trial/complete", { ticket: ticket.current, done, failed: bad });
+  const report = (done: string[], bad: string[], retry = false) =>
+    postJson<{ received: number; total: number }>("/api/trial/complete", { ticket: ticket.current, done, failed: bad, retry });
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -190,7 +190,7 @@ export function TrialForm() {
     }
     const prev = items.filter((i) => i.status === "done").map((i) => i.sentAs ?? i.file.name);
     const { done, bad } = await runUploads(list, targets);
-    const r = await report([...prev, ...done], bad);
+    const r = await report([...prev, ...done], bad, true);
     setResult(isApiError(r) ? { received: prev.length + done.length, total: items.length } : r);
     setPhase("sent");
   };

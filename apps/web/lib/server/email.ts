@@ -24,7 +24,9 @@ const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").slice(0, 150);
 
 function render(a: Alert) {
   const text = [...a.lines.map(([k, v]) => `${k}: ${v || "-"}`), ...(a.body ? ["", a.body] : [])].join("\n");
-  const rows = a.lines.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#6b7280;vertical-align:top">${esc(k)}</td><td style="padding:4px 0">${esc(v || "-")}</td></tr>`).join("");
+  // a value that is a bare https address (the Drive folder, a client's link) is clickable
+  const cell = (v: string) => (/^https:\/\/\S+$/.test(v) ? `<a href="${esc(v)}" style="color:#1E4FD6;word-break:break-all">${esc(v)}</a>` : esc(v || "-"));
+  const rows = a.lines.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#6b7280;vertical-align:top">${esc(k)}</td><td style="padding:4px 0">${cell(v)}</td></tr>`).join("");
   const html = `<div style="font:15px/1.5 -apple-system,Segoe UI,sans-serif;color:#111827"><table style="border-collapse:collapse">${rows}</table>${
     a.body ? `<p style="white-space:pre-wrap;margin-top:16px;padding:12px 16px;background:#f4f8fe;border-radius:8px">${esc(a.body)}</p>` : ""}</div>`;
   return { text, html };

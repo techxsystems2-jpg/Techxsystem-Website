@@ -13,9 +13,23 @@ import { cleanName, type Destination } from "./upload-settings";
    2. The browser sends each file straight to Dropbox / Google Drive (or, in development, /api/trial/local-upload).
       If a file fails, retarget() hands out a fresh link for that file only (links can be single-use or expire).
    3. complete(): writes "Upload report.txt" (received / failed), so the team sees whether a set arrived whole.
-      Safe to call again after retries; the newest report is the one that counts. */
+      Safe to call again after retries; the newest report is the one that counts.
+   One studio email per trial (owner, 2026-11-28): sent when the upload finishes, with the form, the result and the
+   folder link. A link-only trial has nothing to upload, so its email goes out at start. Retries send no second email. */
 
-type Ticket = { dest: Destination; ref: string; files: TrialFile[]; email: string };
+type Ticket = { dest: Destination; ref: string; files: TrialFile[]; email: string; d: TrialDetails; label: string };
+
+/** A Google Drive folder opens straight from the email; Dropbox and local folders are named only. */
+const folderLine = (dest: Destination, ref: string, label: string): [string, string][] => [
+  ["Folder", `${dest === "gdrive" ? "Google Drive" : dest === "dropbox" ? "Dropbox" : "Upload folder"}: ${label}`],
+  ...(dest === "gdrive" ? [["Open folder", `https://drive.google.com/drive/folders/${ref}`] as [string, string]] : []),
+];
+
+const trialAlert = (t: Ticket, files: string, body?: string) => sendAlert({
+  kind: "trial", subject: `Free trial: ${t.d.name}${t.d.studio ? ` (${t.d.studio})` : ""}, ${files}`, replyTo: t.d.email,
+  body: [t.d.notes && `Notes:\n${t.d.notes}`, body].filter(Boolean).join("\n\n") || undefined,
+  lines: [["Name", t.d.name], ["Studio", t.d.studio], ["Email", t.d.email], ["Photos a month", t.d.volume], ["Link", t.d.link], ["Files", files], ...folderLine(t.dest, t.ref, t.label)],
+});
 
 export class TrialError extends Error {
   constructor(message: string, public fields?: FieldErrors) { super(message); }
@@ -56,17 +70,17 @@ export async function startSubmission(d: TrialDetails, rawFiles: TrialFile[], or
   const store = await openStore();
   const label = `${new Date().toISOString().slice(0, 10)} ${d.name}${d.studio ? ` (${d.studio})` : ""} ${randomId(2)}`;
   const ref = await store.folder(label);
+  // the studio email links to this folder, so anyone with that link may view it (owner, 2026-11-28); a sharing
+  // failure must not stop the trial, the link then opens only for the Drive account that owns it
+  await store.share?.(ref).catch((e) => console.error("[trial] folder sharing failed", e));
   await store.writeText(ref, "Trial details.txt", detailsText(d, files));
-  // the admin's contact list, then the studio alert by email; both after the response so the visitor never waits
+  const t: Ticket = { dest: store.dest, ref, files, email: d.email, d, label };
+  // the admin's contact list after the response so the visitor never waits; the studio email waits for the upload,
+  // unless there is nothing to upload (link only)
   after(() => addContact({ kind: "trial", name: d.name, email: d.email, studio: d.studio, volume: d.volume, message: d.notes, link: d.link, files: files.length, folder: label }));
-  after(() => sendAlert({
-    kind: "trial", subject: `Free trial: ${d.name}${d.studio ? ` (${d.studio})` : ""}, ${files.length} file${files.length === 1 ? "" : "s"}`,
-    replyTo: d.email, body: d.notes || undefined,
-    lines: [["Name", d.name], ["Studio", d.studio], ["Email", d.email], ["Photos a month", d.volume], ["Link", d.link],
-      ["Files", `${files.length} uploading`], ["Folder", `${store.dest === "gdrive" ? "Google Drive" : store.dest === "dropbox" ? "Dropbox" : "Upload folder"}: ${label}`]],
-  }));
+  if (!files.length) after(() => trialAlert(t, "none (link only)"));
   const targets = await Promise.all(files.map((f) => store.target(ref, f, origin)));
-  const ticket = seal({ dest: store.dest, ref, files, email: d.email } satisfies Ticket, 12 * 3600, "trial-ticket");
+  const ticket = seal(t, 12 * 3600, "trial-ticket");
   return { ticket, targets };
 }
 
@@ -85,7 +99,7 @@ export async function retarget(token: string, name: string, origin: string) {
   return store.target(t.ref, file, origin);
 }
 
-export async function completeSubmission(token: string, done: string[], failed: string[]) {
+export async function completeSubmission(token: string, done: string[], failed: string[], retry = false) {
   const t = readTicket(token);
   const known = new Set(t.files.map((f) => f.name));
   const ok = [...new Set(done.filter((n) => known.has(n)))];
@@ -97,11 +111,8 @@ export async function completeSubmission(token: string, done: string[], failed: 
   ].join("\n");
   const store = await openStore(t.dest);
   await store.writeText(t.ref, "Upload report.txt", report);
-  // owner, 2026-11-19: the studio also gets the report by email once the upload finishes (and again after a retry)
-  after(() => sendAlert({
-    kind: "trial", subject: `Free trial upload finished: ${t.email}, ${ok.length} of ${t.files.length} received`,
-    replyTo: t.email, body: report,
-    lines: [["Email", t.email], ["Received", `${ok.length} of ${t.files.length}`], ["Failed", bad.length ? String(bad.length) : "None"]],
-  }));
+  // the one studio email for this trial; a retry only updates the report in the folder
+  // a ticket from before this change has no form (t.d) and already had its email at start
+  if (!retry && t.d) after(() => trialAlert(t, `${ok.length} of ${t.files.length} received${bad.length ? `, ${bad.length} failed` : ""}`, bad.length ? report : undefined));
   return { received: ok.length, total: t.files.length };
 }

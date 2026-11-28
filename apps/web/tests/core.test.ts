@@ -29,3 +29,11 @@ test("a heading or list right under text still splits into its own block", () =>
     "## Who we are", "We edit photos.", "- one\n- two", "After the list.",
   ]);
 });
+
+test("a free-trial ticket at its largest still fits the routes' 48,000-character limit", () => {
+  // lib/trial.ts limits: 70 files, names up to 120, notes 4,000, link 1,000 (the ticket carries the form, 2026-11-28)
+  const files = Array.from({ length: 70 }, (_, i) => ({ name: `${"x".repeat(110)}-${i}.CR3`, size: 150 * 1024 * 1024, type: "image/x-canon-cr3", photos: 1 }));
+  const d = { name: "n".repeat(100), studio: "s".repeat(120), email: `${"e".repeat(190)}@x.co`, volume: "1,000+", notes: "é".repeat(4000), link: `https://${"l".repeat(990)}` };
+  const t = seal({ dest: "gdrive", ref: "1".repeat(44), files, email: d.email, d, label: "l".repeat(260) }, 12 * 3600, "trial-ticket");
+  assert.ok(t.length < 48_000, `ticket is ${t.length} characters`);
+});

@@ -15,7 +15,7 @@ The admin chooses the destination at **`/admin`**. Built 2026-11-02.
 ```
 
 - **Dropbox:** `Apps/<your Dropbox app name>/<top folder>/…` (the app only sees its own folder).
-- **Google Drive:** `My Drive/<top folder>/…` (the site only sees folders it created: scope `drive.file`).
+- **Google Drive:** `My Drive/<top folder>/…` (the site only sees folders it created: scope `drive.file`). Each free-trial folder is shared "anyone with the link can view" (owner, 2026-11-28) so the studio email's link opens for whoever reads it; contact-message folders stay private.
 - **This computer:** development only, `apps/web/.uploads/…`. Lets you try the form with no keys.
 
 Limits (in `lib/trial.ts`): up to 70 files (10 photos × up to 7 brackets), 150 MB a file (Dropbox's limit for direct
@@ -56,7 +56,7 @@ Variables (and in `apps/web/.env.local` to try locally). Names are in `apps/web/
 | Start: validate, make the folder, write details, return one direct upload link per file | `app/api/trial/start/route.ts` → `lib/server/trial-submissions.ts` |
 | Dropbox: temporary upload link per file (browser POSTs to it) | `lib/server/dropbox.ts` |
 | Google Drive: resumable session per file, opened with the site's Origin (browser PUTs to it) | `lib/server/gdrive.ts` |
-| Finish: write the upload report | `app/api/trial/complete/route.ts` |
+| Finish: write the upload report, then the one studio email (form, result, Drive folder link; owner 2026-11-28) | `app/api/trial/complete/route.ts` |
 | Admin page, sign-in, connect / disconnect, choose destination | `app/admin/*`, `app/api/admin/oauth/*`, `lib/server/admin.ts` |
 | Settings store (Upstash or local file), tokens encrypted with `APP_SECRET` | `lib/server/upload-settings.ts`, `lib/server/crypto.ts` |
 
