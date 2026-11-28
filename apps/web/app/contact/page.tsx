@@ -41,7 +41,7 @@ export default async function Contact() {
         </div>
       </section>
 
-      <Offices offices={site.offices} />
+      <Offices offices={site.offices} whatsapp={site.contact.whatsapp} />
 
       <Faq title="Before you write." lede="Still unsure? Message the studio on WhatsApp. An editor replies." faqs={contact} />
       <FinalCta />

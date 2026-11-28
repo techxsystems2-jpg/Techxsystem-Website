@@ -17,18 +17,17 @@ export const site = {
     whatsapp: "+91 73034 43810",
     whatsappUrl: "https://wa.me/917303443810",
     email: "support@techxsystems.com",
-    // Studio landline from the old site's head office (+91 0571 2976655). Figma writes it "0571 297 6655"; shown in the
-    // international form so callers in the US, UK and Australia can dial it as written.
-    phone: "+91 571 297 6655",
-    phoneUrl: "tel:+915712976655",
+    // owner, 2026-11-28: the landline (+91 571 297 6655) is removed; calls go to the head office mobile.
+    phone: "+91 73034 43810",
+    phoneUrl: "tel:+917303443810",
     studio: "India",
     hours: "Mon–Sat, 9 AM – 10 PM IST", // owner, 2026-11-19: closed Sunday; support answers 24/7
   },
   // Offices and their numbers, from TechX's current site (docs/old-site-content.md; owner, 2026-11-03: show them on
   // Contact). Phones in international form so callers abroad can dial them as written.
   offices: [
-    { label: "Head office", city: "Aligarh", country: "IN", address: ["Street No. 1, Dhaurra", "Aligarh, Uttar Pradesh 202002"], phones: ["+91 571 297 6655", "+91 73034 43810"] },
-    { label: "Branch office", city: "New Delhi", country: "IN", address: ["G-35, 3rd Floor, Abul Fazal Enclave 2", "Shaheen Bagh, Okhla, New Delhi 110025"], phones: ["+91 96530 59304", "+91 89239 90537"] },
+    { label: "Head office", city: "Aligarh", country: "IN", address: ["Street No. 1, Dhaurra", "Aligarh, Uttar Pradesh 202002"], phones: ["+91 73034 43810", "+91 74176 20537"] }, // owner, 2026-11-28: 73034 is WhatsApp, 74176 is for calls
+    { label: "Branch office", city: "New Delhi", country: "IN", address: ["G-35, 3rd Floor, Abul Fazal Enclave 2", "Shaheen Bagh, Okhla, New Delhi 110025"], phones: ["+91 96530 59304", "+91 74176 20537"] }, // owner, 2026-11-28: 74176 replaces 89239 90537
     { label: "London office", city: "London", country: "GB", address: ["118 Pall Mall, St James's", "London SW1Y 5EA"], phones: ["+44 7838 388450"] },
   ],
 };

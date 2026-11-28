@@ -1,7 +1,7 @@
 # STATUS.md
 
 **Phase:** Build. Every page in Figma is built: Home, Services (index + 6-service template), Work, How it works, Pricing, About, Contact, Free trial, 404. Header and hero approved; the rest awaits owner review.
-**Last updated:** 2026-11-19
+**Last updated:** 2026-11-28
 
 ## Resume here (read this first)
 - **This repo is self-contained** (owner, 2026-11-02): all website context lives here. The `TechX System` folder elsewhere in `projects/` is a separate project; don't read or edit it for website work. Content facts: `docs/old-site-content.md`; decisions: `docs/decisions-log.md`.
@@ -47,6 +47,23 @@
 - Confirm "500+ clients", the "4.9 rating", and the competitor "$0.22–0.50" figure.
 
 ## Log
+**2026-11-28 · Owner's Google Doc ("Remove the landline number 571297")**
+- Landline +91 571 297 6655 removed everywhere: `site.contact.phone` is now +91 73034 43810 (Call card, schema, llms.txt), Head office phones = 73034 43810 only, admin help examples updated. Database Site facts updated the same way.
+- Turnaround 10–16 → **12–16 hours** everywhere (Hero, How it works, Services, FAQ, Pricing levels, service pages, Terms, admin help) and in the database (FAQs, Pricing, three service rows).
+- New services (owner): **Website development** and **App development**, added as database service rows (positions 6–7, like an /admin add; not in code defaults, so an /admin reset of Services drops them). Copy from old-site facts only (web: microsites, landing pages, static/dynamic/ecommerce sites, banners; app: no facts, so the page asks for a brief). "Price on request", "Quoted per project", visible "to confirm with TechX" note, no photo yet (grey name card; set one in /admin). `isProject()` in features/services/data.ts swaps the hero to one "Tell us about your project" button (no trial, gallery or "Revisions: Free") and the closing CTA.
+- Backup of the old database rows: session scratchpad `backup-2026-11-28.json`. Live site picks up the database changes on the next deploy or /admin save.
+- Checked: typecheck, lint, build; :4310 all pages 200, no landline or 10–16 left in the HTML; screenshots of both new pages at 1440 and 390, no overflow.
+- Not done: Google Drive .env (owner creates the OAuth client, docs/uploads.md §5); LinkedIn post (owner).
+- Then (owner): Offices cards show a green WhatsApp chat icon (wa.me link, 44px) beside any number matching Site facts WhatsApp (`Offices` takes `whatsapp`; Contact + maintenance pages). Verified on a fresh build at 1440/390.
+- Then (owner): Aligarh also lists **+91 74176 20537** as a call number (phone icon); 73034 43810 stays WhatsApp only (green mark, opens the chat). Code default + database Site facts.
+- Then (owner): New Delhi's +91 89239 90537 replaced by +91 74176 20537 (now listed under both Aligarh and New Delhi). Code default + database.
+- Then (owner): free trial promises "10–16 hours" (was 24; owner asked for 10–16 on the trial, the rest of the site says 12–16): /free-trial description, point, step 02, the form's sent message; the tick under the form reads "Back in 10–16 h" (owner). Staging and floor plans stay 24 h (their own turnaround).
+- Then (owner, pre-deploy): Website and App development pulled from production. Code branch (`isProject`) removed; ServiceHero/ServicePage back to the committed version. **The two database rows (`website-development`, `app-development`) remain: G2 blocks AI deletes, owner removes them in /admin → Services before pushing.**
+- Pre-deploy security (owner rule): npm audit --omit=dev 0; next 16.4.6 is the latest 16.4 patch. security-audit (guidance mode, changes since d2ffdd0): no confirmed findings. Needs validation: proxy.ts maintenance fetches `/maintenance` from `req.url` and caches the HTML for every visitor for 10 s; if a forged Host header could reach the function, its page could be served to others (Vercel routes by host, so likely not reachable; a safer source is `site.url`). Note: GTM loads on /admin too (root layout), so the GTM account can run scripts there. security-review of the pending diff: no findings. typecheck, lint, build pass.
+- Gotcha: content is cached with `cacheLife("max")` and cleared only by /admin saves (`updateTag`). A direct database write doesn't clear it, so a running `npm run dev` keeps old content until restarted or the section is saved in /admin.
+**2026-11-24 · Footer social icons**
+- Footer social links are now icons (inline Simple Icons SVGs, 44px targets, sr-only name) in `features/site-shell/SiteFooter.tsx`. Facebook + Instagram URLs set as defaults in `lib/content/types.ts`. If /admin Site facts was saved with blank social fields, those blanks win: paste the links in /admin → Site facts → Social media.
+
 **2026-11-19 · Logo, lint, admin text, service pages**
 - Logo (owner's Dropbox file): `public/brand/logo.png` (full lockup: footer, schema logo), `public/brand/mark.png` (the symbol: `Mark` in @techx/ui, header at 30px, share image), `app/icon.png` + `app/apple-icon.png` replace icon.svg / apple-icon.tsx.
 - Lint now real: eslint 9 + eslint-config-next 16.4.6, `apps/web/eslint.config.mjs` (core-web-vitals + typescript). Clean.

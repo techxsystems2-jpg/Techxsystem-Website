@@ -20,7 +20,7 @@ import { JsonLd, breadcrumbSchema } from "@/lib/schema";
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("free-trial", {
   title: "Free trial: 10 photos edited free",
-  description: "Send ten photos or brackets. No card, no contract. Edited by hand, checked twice and back within 24 hours.",
+  description: "Send ten photos or brackets. No card, no contract. Edited by hand, checked twice and back in 10–16 hours.",
   alternates: { canonical: "/free-trial" },
 });
 }
@@ -28,14 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
 // Figma ticks under the button, plus Home's "checked twice" pointer
 const pointers: { text: string; icon: ReactNode }[] = [
   { text: "No card, no contract", icon: POINT_ICONS.card },
-  { text: "Back in 24 hours", icon: POINT_ICONS.clock },
+  { text: "Back in 10–16 hours", icon: POINT_ICONS.clock },
   { text: "Every photo checked twice", icon: POINT_ICONS.shield },
   { text: "Your files stay private", icon: POINT_ICONS.lock },
 ];
 
 const steps = [
   ["You upload", "Ten photos or brackets. Two minutes."],
-  ["We edit tonight", "Back within 24 hours, with a link by email."],
+  ["We edit tonight", "Back in 10–16 hours, with a link by email."],
   ["You decide", "Request changes, set your style, or walk away."],
 ] as const;
 

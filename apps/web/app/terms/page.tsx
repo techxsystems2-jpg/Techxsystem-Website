@@ -17,7 +17,7 @@ These terms cover using this website and ordering edits from TechX Systems. Send
 Every price on this site is a starting price. The final rate depends on the type and volume of work, and we confirm it before we start.
 
 ## Orders and delivery
-You send your photos and your instructions; we edit them and send them back. Photo edits are usually back in 10–16 hours. Other services take longer, as shown on each service page.
+You send your photos and your instructions; we edit them and send them back. Photo edits are usually back in 12–16 hours. Other services take longer, as shown on each service page.
 
 ## Revisions
 Revisions are free. Ask for a change on any image and we'll redo it.

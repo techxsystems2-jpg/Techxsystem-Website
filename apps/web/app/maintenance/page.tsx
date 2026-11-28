@@ -73,7 +73,7 @@ export default async function Maintenance() {
         </div>
       </section>
 
-      <Offices offices={offices} />
+      <Offices offices={offices} whatsapp={contact.whatsapp} />
     </div>
   );
 }

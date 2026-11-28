@@ -84,7 +84,7 @@ export type ContentKey = keyof ContentMap;
 const qa = (rows: [string, string][]): QA[] => rows.map(([q, a]) => ({ q, a }));
 
 // per-service extras that used to live in the pages (Figma price-list turnarounds, table tags, menu photos)
-const TURNAROUND: Record<string, string> = { "photo-editing": "10–16 h", "virtual-twilight": "10–16 h", "virtual-staging": "24 h", "drone-editing": "10–16 h", "floor-plans": "24 h", "video-editing": "24–48 h" };
+const TURNAROUND: Record<string, string> = { "photo-editing": "12–16 h", "virtual-twilight": "12–16 h", "virtual-staging": "24 h", "drone-editing": "12–16 h", "floor-plans": "24 h", "video-editing": "24–48 h" };
 const TAG: Record<string, string> = { "photo-editing": "Most ordered", "virtual-staging": "New" };
 const CARD_PHOTO: Record<string, string> = { "photo-editing": "/photos/ext.webp", "virtual-twilight": "/photos/twi.webp", "virtual-staging": "/photos/int.webp", "drone-editing": "/photos/aer.webp", "floor-plans": "/photos/plan.webp", "video-editing": "/photos/ext.webp" };
 
@@ -94,14 +94,14 @@ export const DEFAULTS: ContentMap = {
     trust: { ...siteDefaults.trust },
     contact: { whatsapp: siteDefaults.contact.whatsapp, email: siteDefaults.contact.email, phone: siteDefaults.contact.phone, studio: siteDefaults.contact.studio, hours: siteDefaults.contact.hours },
     offices: siteDefaults.offices.map((o) => ({ ...o, address: [...o.address], phones: [...o.phones] })),
-    social: { facebook: "", instagram: "", linkedin: "", youtube: "" }, // owner, 2026-11-19: links to come
+    social: { facebook: "https://www.facebook.com/techxsystem/", instagram: "https://www.instagram.com/techxsystemsofficial/", linkedin: "", youtube: "" }, // owner, 2026-11-24
     announcement: { text: announcement.text, short: announcement.short },
     maintenance: false,
   },
   pricing: {
     plans: [
       { name: "Essential", who: "For everyday listings. Clean, bright and true to life.", price: "$0.50", label: "Essential includes", featured: false,
-        items: ["HDR or flambient blending of your frames", "Lens and perspective correction", "Colour, white balance and exposure", "Noise reduction", "Resizing for your listing", "Back in 10–16 hours", "Free revisions"] },
+        items: ["HDR or flambient blending of your frames", "Lens and perspective correction", "Colour, white balance and exposure", "Noise reduction", "Resizing for your listing", "Back in 12–16 hours", "Free revisions"] },
       { name: "Signature", who: "For listings that need to stand out. Skies, lawns and windows fixed.", price: "$1.00", label: "Everything in Essential, plus", featured: true,
         items: ["Window enhancement", "Sky replacement", "Grass replacement", "Fire in fireplaces", "TV screen fill", "Flash and reflection removal", "A saved style guide"] },
       { name: "Luxury", who: "For high-end homes that need hand-finished detail.", price: "$1.50", label: "Everything in Signature, plus", featured: false,
@@ -135,7 +135,7 @@ export const DEFAULTS: ContentMap = {
   ],
   faqs: {
     home: qa([
-      ["How fast will I get my photos back?", "Within 10–16 hours. Send them by evening in the US or Australia and they're usually ready by morning."],
+      ["How fast will I get my photos back?", "Within 12–16 hours. Send them by evening in the US or Australia and they're usually ready by morning."],
       ["Do I need to pay before you start?", "No. Your first 10 photos are free. After that you're billed monthly, only for photos we deliver."],
       ["What if I don't like an edit?", "Tell us what to change and we'll redo it free, usually the same day."],
       ["Are your edits MLS-compliant?", "Yes. We never change the property itself, and staged rooms are clearly labelled."],

@@ -206,7 +206,7 @@ export function TrialForm() {
             <p className="mt-6 font-mono text-label uppercase text-ink-2">Free trial · received</p>
             <h2 className="mt-2 text-h3">Thanks{d.name ? `, ${d.name.split(" ")[0]}` : ""}. Your photos are with the studio.</h2>
             <p className="mt-3 max-w-[440px] text-ink-2">
-              An editor starts on them tonight. Your edits come back within 24 hours, with a link sent to <b className="font-medium text-ink">{d.email}</b>.
+              An editor starts on them tonight. Your edits come back in 10–16 hours, with a link sent to <b className="font-medium text-ink">{d.email}</b>.
             </p>
             {result.total > 0 && result.received < result.total && (
               <div className="mt-5 w-full rounded-inner bg-[#FFF6E5] p-4 text-small text-[#7A4B00]">
@@ -335,7 +335,7 @@ export function TrialForm() {
               <button type="button" onClick={() => abort.current?.abort()} className={buttonClass("ghost", "mt-2 w-full", "sm")}>Cancel upload</button>
             )}
             <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-small text-ink-2">
-              {([["No card", POINT_ICONS.card], ["Back in 24 h", POINT_ICONS.clock], ["Your files stay private", POINT_ICONS.lock]] as const).map(([t, icon]) => (
+              {([["No card", POINT_ICONS.card], ["Back in 10–16 h", POINT_ICONS.clock], ["Your files stay private", POINT_ICONS.lock]] as const).map(([t, icon]) => (
                 <li key={t} className="flex items-center gap-1.5"><PointIcon icon={icon} size={15} />{t}</li>
               ))}
             </ul>

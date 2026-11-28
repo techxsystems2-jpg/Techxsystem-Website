@@ -43,7 +43,7 @@ export const SECTIONS: Section[] = [
       { key: "contact", label: "Contact", field: { type: "object", fields: [
         { key: "whatsapp", label: "WhatsApp number", help: "In international form, e.g. +91 73034 43810. The chat link is made from it.", field: t(30) },
         { key: "email", label: "Email", field: t(120) },
-        { key: "phone", label: "Phone", help: "International form, e.g. +91 571 297 6655.", field: t(30) },
+        { key: "phone", label: "Phone", help: "International form, e.g. +91 73034 43810.", field: t(30) },
         { key: "studio", label: "Studio location (as shown)", field: t(60) },
         { key: "hours", label: "Studio hours", field: t(60) },
       ] } },
@@ -58,7 +58,7 @@ export const SECTIONS: Section[] = [
         { key: "city", label: "City", field: t(40) },
         { key: "country", label: "Country", field: { type: "select", options: COUNTRIES } },
         { key: "address", label: "Address", field: { type: "lines", max: 4, help: "One line per line of the address." } },
-        { key: "phones", label: "Phone numbers", field: { type: "lines", max: 4, help: "International form, one per line, e.g. +91 571 297 6655." } },
+        { key: "phones", label: "Phone numbers", field: { type: "lines", max: 4, help: "International form, one per line, e.g. +91 73034 43810." } },
       ] } } },
       { key: "announcement", label: "Announcement bar", field: { type: "object", fields: [
         { key: "text", label: "Text (desktop)", field: t(120) },
@@ -91,7 +91,7 @@ export const SECTIONS: Section[] = [
       { key: "slug", label: "Page address", help: "The part after /services/. Leave empty for a new service and it's made from the name. Changing it breaks old links.", side: true, field: t(40) },
       { key: "line", label: "One line (cards)", field: ta(160, 2) },
       { key: "from", label: "Starting price", help: "e.g. From $1.00 / image", side: true, field: t(30) },
-      { key: "turnaround", label: "Turnaround", help: "e.g. 10–16 h", side: true, field: t(20) },
+      { key: "turnaround", label: "Turnaround", help: "e.g. 12–16 h", side: true, field: t(20) },
       { key: "tag", label: "Tag in the price list (optional)", help: "e.g. New, Most ordered", side: true, field: t(20) },
       { key: "image", label: "Photo (cards and menu)", side: true, field: { type: "image" } },
       { key: "hero", label: "Page header", field: { type: "object", fields: [

@@ -23,7 +23,7 @@ Read this file, `DESIGN.md` §1–6, and the files listed under **Uses**. Nothin
 - H1: "You capture the media." / muted: "We do the rest."
 - Lede: "Real estate post production by people, not presets. Upload after the shoot and it's ready by morning, US time, from $0.50 an image."
 - Prompt box (links to `/free-trial` until upload exists): placeholder "Drop your brackets, or paste a Dropbox link…" · `+` button · level chip "Level Signature · $1.00" · mono "10 photos free · no card" · round ink send button with ↑
-- Proof row (blue ticks): "Back in 10–16 hours" · "A person checks every photo" · "Free revisions" · "Billed only for delivered photos"
+- Proof row (blue ticks): "Back in 12–16 hours" · "A person checks every photo" · "Free revisions" · "Billed only for delivered photos"
 
 ### 2. Before/after slider → `features/before-after`
 - Scene chips: Exterior · Interior · Twilight · Aerial
@@ -81,7 +81,7 @@ Read this file, `DESIGN.md` §1–6, and the files listed under **Uses**. Nothin
 ### 11. Final CTA → `features/site-shell/FinalCta.tsx` with defaults
 
 ## Open questions for this page (also in docs/OPEN_ITEMS.md)
-- **Turnaround differs across the page:** hero "10–16 hours", answer 04 "12 hours", steps and FAQ "12–24 hours". Pick one.
+- **Turnaround differs across the page:** hero "12–16 hours", answer 04 "12 hours", steps and FAQ "12–24 hours". Pick one.
 - ~~Starting price vs levels~~ Settled 2026-11-02 (owner): Essential from $0.50; every level is a starting price.
 - **WhatsApp number:** answer card shows +91 9653059304, final CTA shows +91 74176 20537.
 

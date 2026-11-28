@@ -18,7 +18,7 @@ Read this file, `DESIGN.md` §1–6, and the files under **Uses**. Nothing else 
 - Studio shows **India** only (owner rule, again 2026-11-03: "only India, not Aligarh"); Figma's town and street are dropped. The full office addresses live in the Offices section (owner, 2026-11-03), from the old site. Line under it: "Editing for photographers in the US, UK and Australia."
 - Figma's drawn map → TechX's own drone edit (`tx-aer.jpg`), with a live "Studio open now / closed" pill.
 - Hours are converted live from 9 AM – 7 PM IST (Intl, so daylight saving is right); **London** added (UK market).
-- Phone shown as **+91 571 297 6655** (Figma: "0571 297 6655") so overseas callers can dial it.
+- Phone: **+91 73034 43810** (owner, 2026-11-28: the 0571 297 6655 landline is removed everywhere).
 - "Book a call" opens WhatsApp with "I'd like to book a call" typed; "Copy address" copies the email.
 - Form has no backend yet: sending opens the visitor's mail app with the message written, and the card says so. Replace `send` in `MessageForm.tsx` with a POST when a backend exists.
 - FAQ answers 2–3 aren't in Figma (collapsed). Written from OPEN_ITEMS claims: visits "by appointment", NDAs "send yours and we'll sign and return it". **Confirm with TechX.**

@@ -4,7 +4,7 @@ import { TrustBadge } from "./TrustBadge";
 import { HeroStage } from "./HeroStage";
 
 // The three steps under the upload card (owner, 2026-11-04)
-const steps = [{ text: "Upload after the shoot" }, { text: "Edited by hand, checked twice" }, { text: "Back in 10–16 hours" }];
+const steps = [{ text: "Upload after the shoot" }, { text: "Edited by hand, checked twice" }, { text: "Back in 12–16 hours" }];
 
 /** Hero (owner's reference: glideapps.com): trust badge → black two-line headline → lede → the upload card, sitting on
     top of a wide property scene (HeroStage) with scene tabs and a studio window rising out of it.
