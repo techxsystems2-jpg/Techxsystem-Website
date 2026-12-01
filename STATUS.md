@@ -1,7 +1,7 @@
 # STATUS.md
 
 **Phase:** Build. Every page in Figma is built: Home, Services (index + 6-service template), Work, How it works, Pricing, About, Contact, Free trial, 404. Header and hero approved; the rest awaits owner review.
-**Last updated:** 2026-11-28
+**Last updated:** 2026-12-01
 
 ## Resume here (read this first)
 - **This repo is self-contained** (owner, 2026-11-02): all website context lives here. The `TechX System` folder elsewhere in `projects/` is a separate project; don't read or edit it for website work. Content facts: `docs/old-site-content.md`; decisions: `docs/decisions-log.md`.
@@ -47,6 +47,14 @@
 - Confirm "500+ clients", the "4.9 rating", and the competitor "$0.22–0.50" figure.
 
 ## Log
+**2026-12-01 · Hero HDR + Flambient befores (owner picks)**
+- HDR tab is now the bathroom: final `HDR/1/Final/0L5A5479.jpg`, before = raw `HDR/1/RAW/0L5A5478.jpg` warped onto the final (SIFT + homography, 359 inliers, full coverage). Files `public/photos/hero/hdr-bath-after.webp` / `hdr-bath-before.webp`; alt "Freestanding bathtub between marble walls, HDR edit".
+- Flambient before = Option 1 (raw `Flambiant/samples/2/raw/0L5A5272.jpg`, aligned): `flambient-raw.webp`; old `flambient-before.webp` removed.
+- New filenames on purpose: the image optimizer cache served the old photo under the old URL. `hdr-before/after.webp` (exterior) stay for the photo-editing service card, whose steps include "Sky".
+- Checked: typecheck, lint, build; :4310 screenshots at 1440 and 390, no overflow.
+- Then (owner): new **Interior** tab (2nd) holds the bathroom pair. HDR tab is now the front entry `HDR/1/Final/0L5A5369.jpg` with its same-name raw (aligned, 1960 inliers): `hdr-ext-after.webp` / `hdr-ext-before.webp`. The photo-editing service card uses that pair too; old `hdr-before/after.webp` removed. Owner said "exterior tab" for the bathroom; labelled "Interior" since it is one, change in HeroStage.tsx if wanted. Checked again: typecheck, lint, build, 1440 + 390 screenshots (six tabs wrap to two rows at 390).
+- Pre-deploy: `npm audit fix` bumped cross-spawn 7.0.6 → 7.1.2 (critical advisory GHSA-ghv9-86vm-4v8m, via @vercel/blob; lockfile only). npm audit --omit=dev 0; security-review of the diff: no findings. typecheck, lint, build, 5 tests pass.
+
 **2026-11-28 · Owner's Google Doc ("Remove the landline number 571297")**
 - Landline +91 571 297 6655 removed everywhere: `site.contact.phone` is now +91 73034 43810 (Call card, schema, llms.txt), Head office phones = 73034 43810 only, admin help examples updated. Database Site facts updated the same way.
 - Turnaround 10–16 → **12–16 hours** everywhere (Hero, How it works, Services, FAQ, Pricing levels, service pages, Terms, admin help) and in the database (FAQs, Pricing, three service rows).

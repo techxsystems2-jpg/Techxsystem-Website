@@ -1,0 +1,221 @@
+{
+  "summary": {
+    "health_score": 76,
+    "business_type": "B2B service (offshore real estate photo editing)",
+    "top_findings": [
+      "No 301 redirects from 16 old .aspx URLs",
+      "www.techxsystems.com has no HTTPS today; all canonicals point there",
+      "Staging vercel.app host is indexable",
+      "Virtual-staging placeholder copy and unconfirmed price",
+      "Unconfirmed proof claims (500+ clients, 4.9 rating, competitor price)"
+    ],
+    "quick_wins": [
+      "noindex header on non-production",
+      "notFound() for unknown blog slugs",
+      "Fix '24/7 support' copy",
+      "Set NEXT_PUBLIC_SITE_URL to www in Production",
+      "Submit sitemap to GSC and Bing at cutover"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 78,
+      "what_works": [
+        "Prerendered HTML",
+        "Security headers",
+        "Real 404s",
+        "Correct noindex on utility pages"
+      ],
+      "findings": [
+        {
+          "title": "No old-site redirects",
+          "severity": "Critical",
+          "description": "16 .aspx URLs 404 on new build",
+          "recommendation": "Add redirects() in next.config.ts"
+        },
+        {
+          "title": "Domain HTTPS not live",
+          "severity": "Critical",
+          "description": "https://www.techxsystems.com does not respond",
+          "recommendation": "Point apex+www to Vercel, www primary"
+        },
+        {
+          "title": "Staging indexable",
+          "severity": "High",
+          "description": "No X-Robots-Tag on vercel.app",
+          "recommendation": "noindex when VERCEL_ENV!=production"
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 72,
+      "what_works": [
+        "All prices phrased 'from'",
+        "Specific voice"
+      ],
+      "findings": [
+        {
+          "title": "Placeholder copy on virtual-staging",
+          "severity": "High",
+          "description": "'menu is being confirmed'",
+          "recommendation": "Finish copy, confirm $8/room"
+        },
+        {
+          "title": "Unconfirmed claims",
+          "severity": "High",
+          "description": "500+ clients, 4.9 rating, competitor $0.22-0.50",
+          "recommendation": "Confirm or remove"
+        },
+        {
+          "title": "Thin service pages",
+          "severity": "Medium",
+          "description": "255-560 words, shared template",
+          "recommendation": "Expand to 700-1000 unique words"
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 79,
+      "what_works": [
+        "Unique titles and metas",
+        "One H1 per page"
+      ],
+      "findings": [
+        {
+          "title": "Intent gaps",
+          "severity": "Medium",
+          "description": "No page for 'outsource' or 'HDR' queries",
+          "recommendation": "Create guide pages"
+        },
+        {
+          "title": "24/7 support claim",
+          "severity": "Medium",
+          "description": "Hours are 9-7 IST",
+          "recommendation": "Fix copy"
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 72,
+      "what_works": [
+        "Org+WebSite graph",
+        "Service/Offer minPrice"
+      ],
+      "findings": [
+        {
+          "title": "No sameAs",
+          "severity": "Medium",
+          "description": "Organization lacks sameAs",
+          "recommendation": "Add real profile URLs"
+        },
+        {
+          "title": "BlogPosting author",
+          "severity": "Medium",
+          "description": "Person named TechX Systems",
+          "recommendation": "Use Organization"
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 92,
+      "what_works": [
+        "Desktop 97-100",
+        "TBT 20-70ms"
+      ],
+      "findings": [
+        {
+          "title": "Home mobile LCP 2.9s, perf 90",
+          "severity": "Medium",
+          "description": "Hero images wait for client flag",
+          "recommendation": "Server-render LCP image with priority"
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 66,
+      "what_works": [
+        "llms.txt",
+        "AI crawlers allowed"
+      ],
+      "findings": [
+        {
+          "title": "Short FAQ answers, slogan H2s",
+          "severity": "Medium",
+          "description": "10-30 word answers",
+          "recommendation": "Question headings, 100-160 word answers"
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 70,
+      "what_works": [
+        "WebP, image sitemap"
+      ],
+      "findings": [
+        {
+          "title": "Empty/generic alt text",
+          "severity": "Low",
+          "description": "Many images",
+          "recommendation": "Descriptive alt per photo"
+        }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes",
+        "timeframe": "Before cutover",
+        "items": [
+          "noindex staging",
+          "301 map",
+          "NEXT_PUBLIC_SITE_URL",
+          "GSC/GA4 access",
+          "Fix placeholder and unconfirmed claims"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Improvements",
+        "timeframe": "Weeks 1-3",
+        "items": [
+          "Soft 404",
+          "Mobile tap targets/text",
+          "Home LCP",
+          "Schema fixes",
+          "Sitemap lastmod"
+        ]
+      },
+      {
+        "name": "Phase 3: Content & Authority",
+        "timeframe": "Month 2",
+        "items": [
+          "Expand service pages",
+          "Outsourcing + HDR guides",
+          "12 cluster articles",
+          "AU/UK signals"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration",
+        "timeframe": "Ongoing",
+        "items": [
+          "GSC weekly 8 weeks",
+          "CrUX after traffic",
+          "Moz backlinks",
+          "Re-audit at 30 days"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}

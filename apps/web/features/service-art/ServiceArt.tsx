@@ -147,7 +147,7 @@ function HdrArt({ play }: { play: boolean }) {
   const done = useSteps(steps.length, play);
   return (
     <>
-      <Split n={steps.length} done={done} play={play} before={<Photo src="/photos/hero/hdr-before.webp" />} after={<Photo src="/photos/hero/hdr-after.webp" />} />
+      <Split n={steps.length} done={done} play={play} before={<Photo src="/photos/hero/hdr-ext-before.webp" />} after={<Photo src="/photos/hero/hdr-ext-after.webp" />} />
       <Tag side="l">HDR/Flambient</Tag><Tag side="r">Raw</Tag>
       <Steps items={steps} done={done} />
     </>

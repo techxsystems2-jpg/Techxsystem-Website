@@ -10,8 +10,9 @@ import type { SceneName } from "@/features/before-after/Scenes";
 // TechX's own before/after pairs (owner, 2026-11-19, from the studio's Dropbox; public/photos/hero): the raw on the
 // left of the slider, the finished edit on the right.
 const scenes: { id: SceneName; label: string; photo: string; before: string; alt: string }[] = [
-  { id: "ext", label: "HDR", photo: "/photos/hero/hdr-after.webp", before: "/photos/hero/hdr-before.webp", alt: "Single-storey home with palm trees under a blue sky, HDR edit" },
-  { id: "int", label: "Flambient", photo: "/photos/hero/flambient-after.webp", before: "/photos/hero/flambient-before.webp", alt: "Covered lanai with a pool and lake view, flambient edit" },
+  { id: "ext", label: "HDR", photo: "/photos/hero/hdr-ext-after.webp", before: "/photos/hero/hdr-ext-before.webp", alt: "Front entry of a white home with palm trees and a flowering path, HDR edit" },
+  { id: "int", label: "Interior", photo: "/photos/hero/hdr-bath-after.webp", before: "/photos/hero/hdr-bath-before.webp", alt: "Freestanding bathtub between marble walls, HDR edit" },
+  { id: "int", label: "Flambient", photo: "/photos/hero/flambient-after.webp", before: "/photos/hero/flambient-raw.webp", alt: "Covered lanai with a pool and lake view, flambient edit" },
   { id: "twi", label: "Twilight", photo: "/photos/hero/twilight-after.webp", before: "/photos/hero/twilight-before.webp", alt: "Two-storey home with palm trees under a pink dusk sky" },
   { id: "twi", label: "Day to dusk", photo: "/photos/hero/dusk-after.webp", before: "/photos/hero/dusk-before.webp", alt: "Single-storey home with a white picket fence, turned from day to dusk" },
   { id: "aer", label: "Drone/aerial", photo: "/photos/hero/drone-after.webp", before: "/photos/hero/drone-before.webp", alt: "Aerial view of a canal-front home with a pool and boat docks" },
